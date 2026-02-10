@@ -1,0 +1,345 @@
+/* Style global de l'application */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  /* Dégradé léger bleu/violet pour éviter le fond tout blanc */
+  background: linear-gradient(135deg, #1d4ed8 0%, #6366f1 40%, #ec4899 100%);
+  color: #111827;
+  display: flex;
+  justify-content: center;
+  padding: 40px 10px;
+}
+
+.app {
+  /* Légère transparence pour laisser voir un peu le dégradé derrière */
+  background: rgba(255, 255, 255, 0.95);
+  width: 100%;
+  max-width: 700px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  padding: 24px 28px 30px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #111827;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  color: #111827;
+}
+
+/* Formulaire */
+.task-form-section {
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+input[type="text"],
+select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="text"]:focus,
+select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+button[type="submit"] {
+  margin-top: 4px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+button[type="submit"]:hover {
+  background: #1d4ed8;
+}
+
+button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+/* Liste des tâches */
+.task-list-section {
+  margin-top: 18px;
+}
+
+#task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* Style de base d'une tâche */
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+}
+
+.task-item-title {
+  font-weight: 500;
+}
+
+/* Contenu principal de la tâche (titre + catégorie) */
+.task-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Zone des boutons d'action (modifier / supprimer) */
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Bouton modifier */
+.task-edit-btn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: #3b82f6;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.task-edit-btn:hover {
+  background: #2563eb;
+}
+
+.task-edit-btn:active {
+  transform: translateY(1px);
+}
+
+/* Bouton de suppression */
+.task-delete-btn {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.task-delete-btn:hover {
+  background: #dc2626;
+}
+
+.task-delete-btn:active {
+  transform: translateY(1px);
+}
+
+/* Animation de succès lors d'une modification */
+.task-item--success {
+  animation: taskSuccessPulse 0.6s ease-out;
+}
+
+@keyframes taskSuccessPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+    background-color: #ecfdf5;
+  }
+  70% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: none;
+    background-color: #f9fafb;
+  }
+}
+
+/* Catégories (couleurs par catégorie) */
+
+/* travail : rouge */
+.task-travail {
+  border-left: 5px solid #dc2626;
+}
+
+.task-travail .task-category-label {
+  color: #b91c1c;
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+/* maison : bleu */
+.task-maison {
+  border-left: 5px solid #2563eb;
+}
+
+.task-maison .task-category-label {
+  color: #1d4ed8;
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+/* divers : vert */
+.task-divers {
+  border-left: 5px solid #16a34a;
+}
+
+.task-divers .task-category-label {
+  color: #15803d;
+  background-color: rgba(22, 163, 74, 0.08);
+}
+
+/* Badge de catégorie */
+.task-category-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+/* Message quand aucune tâche */
+.task-empty {
+  font-size: 0.9rem;
+  color: #6b7280;
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* Modale de modification */
+.edit-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.edit-modal--visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.edit-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.edit-modal-content {
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px 22px 18px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35);
+  transform: translateY(10px) scale(0.96);
+  animation: editModalIn 0.2s ease-out forwards;
+}
+
+.edit-modal-content h2 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.edit-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.edit-cancel-btn,
+.edit-save-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.edit-cancel-btn {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.edit-cancel-btn:hover {
+  background: #d1d5db;
+}
+
+.edit-save-btn {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.edit-save-btn:hover {
+  background: #16a34a;
+}
+
+.edit-cancel-btn:active,
+.edit-save-btn:active {
+  transform: translateY(1px);
+}
+
+@keyframes editModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>TP MVC - Liste de tâches</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>Liste de tâches (MVC)</h1>
+
+    <!-- Formulaire d'ajout de tâche -->
+    <section class="task-form-section">
+      <h2>Ajouter une tâche</h2>
+      <form id="task-form">
+        <div class="form-group">
+          <label for="task-title">Titre de la tâche</label>
+          <input
+            type="text"
+            id="task-title"
+            name="title"
+            placeholder="Ex : Préparer la présentation"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="task-category">Catégorie</label>
+          <select id="task-category" name="category" required>
+            <option value="">-- Sélectionner une catégorie --</option>
+            <option value="travail">Travail</option>
+            <option value="maison">Maison</option>
+            <option value="divers">Divers</option>
+          </select>
+        </div>
+
+        <button type="submit">Ajouter</button>
+      </form>
+    </section>
+
+    <!-- Liste des tâches -->
+    <section class="task-list-section">
+      <h2>Mes tâches</h2>
+      <ul id="task-list">
+        <!-- Les tâches seront insérées ici par la vue -->
+      </ul>
+    </section>
+
+    <!-- Fenêtre de modification de tâche (modale interne à la page) -->
+    <section class="edit-modal" id="edit-modal" aria-hidden="true">
+      <div class="edit-modal-backdrop"></div>
+      <div class="edit-modal-content">
+        <h2>Modifier la tâche</h2>
+        <form id="edit-task-form">
+          <div class="form-group">
+            <label for="edit-task-title">Titre de la tâche</label>
+            <input
+              type="text"
+              id="edit-task-title"
+              name="edit-title"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="edit-task-category">Catégorie</label>
+            <select id="edit-task-category" name="edit-category" required>
+              <option value="">-- Sélectionner une catégorie --</option>
+              <option value="travail">Travail</option>
+              <option value="maison">Maison</option>
+              <option value="divers">Divers</option>
+            </select>
+          </div>
+
+          <div class="edit-modal-actions">
+            <button type="button" id="edit-cancel-button" class="edit-cancel-btn">
+              Annuler
+            </button>
+            <button type="submit" class="edit-save-btn">
+              Enregistrer
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ordre important pour le MVC -->
+  <script src="model.js"></script>
+  <script src="view.js"></script>
+  <script src="controller.js"></script>
+</body>
+</html>
